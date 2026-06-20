@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhimeshwara Karri — Solution Architect, SAP Commerce &amp; Payments</title>
+<style>
+  :root{
+    --bg:#0B1220;
+    --bg-alt:#0F1B2E;
+    --paper:#F3EFE4;
+    --paper-line:#D8CFB8;
+    --line:#28415E;
+    --line-bright:#3E6690;
+    --accent:#FF8A3D;
+    --accent-dim:#C96A2C;
+    --text:#E7EDF6;
+    --text-dim:#8FA3BD;
+    --mono:'JetBrains Mono','Roboto Mono',monospace;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+  }
+  @font-face{font-family:'Space Grotesk';src:local('Space Grotesk');}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* blueprint grid background */
+  .blueprint{
+    position:relative;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNFNjY5MCIgc3Ryb2tlLXdpZHRoPSIyLjIiIG9wYWNpdHk9IjAuNTUiPgogIDwhLS0gY3JlZGl0IGNhcmQgdG9wLWxlZnQgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQsMTgpIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3OCIgaGVpZ2h0PSI1MCIgcng9IjYiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTciIHgyPSI3OCIgeTI9IjE3Ii8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMzIiIHdpZHRoPSIyMiIgaGVpZ2h0PSI2IiByeD0iMS41Ii8+CiAgPC9nPgogIDwhLS0gc2hvcHBpbmcgY2FydCB0b3AtcmlnaHQgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk2LDEwKSI+CiAgICA8cGF0aCBkPSJNNCA4aDhsNiAzOGE0IDQgMCAwIDAgNCAzLjJoMzRhNCA0IDAgMCAwIDQtMy4ybDUtMjRIMTYiLz4KICAgIDxjaXJjbGUgY3g9IjI4IiBjeT0iNTgiIHI9IjQuMiIvPgogICAgPGNpcmNsZSBjeD0iNTYiIGN5PSI1OCIgcj0iNC4yIi8+CiAgPC9nPgogIDwhLS0gY29pbiBzdGFjayBtaWQtbGVmdCAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMCwxNDApIj4KICAgIDxlbGxpcHNlIGN4PSIzNCIgY3k9IjQ4IiByeD0iMzAiIHJ5PSI4Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMzQiIGN5PSIzNiIgcng9IjMwIiByeT0iOCIvPgogICAgPGVsbGlwc2UgY3g9IjM0IiBjeT0iMjQiIHJ4PSIzMCIgcnk9IjgiLz4KICAgIDxwYXRoIGQ9Ik00IDI0djI0TTY0IDI0djI0Ii8+CiAgPC9nPgogIDwhLS0gUVIgY29kZSBtaWQtcmlnaHQgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjEwLDE1MCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iMCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4Ii8+CiAgICA8cmVjdCB4PSIwIiB5PSI0MiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4Ii8+CiAgICA8cmVjdCB4PSIyNiIgeT0iNiIgd2lkdGg9IjciIGhlaWdodD0iNyIvPgogICAgPHJlY3QgeD0iNDIiIHk9IjI2IiB3aWR0aD0iNyIgaGVpZ2h0PSI3Ii8+CiAgICA8cmVjdCB4PSIyNiIgeT0iNDIiIHdpZHRoPSI3IiBoZWlnaHQ9IjciLz4KICA8L2c+CiAgPCEtLSBiYXJjb2RlIGJvdHRvbS1sZWZ0IC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwLDIzNSkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjQiIGhlaWdodD0iMzYiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjAiIHdpZHRoPSIyIiBoZWlnaHQ9IjM2Ii8+CiAgICA8cmVjdCB4PSIxNCIgeT0iMCIgd2lkdGg9IjYiIGhlaWdodD0iMzYiLz4KICAgIDxyZWN0IHg9IjI0IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSIzNiIvPgogICAgPHJlY3QgeD0iMzAiIHk9IjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjM2Ii8+CiAgICA8cmVjdCB4PSIzOCIgeT0iMCIgd2lkdGg9IjYiIGhlaWdodD0iMzYiLz4KICAgIDxyZWN0IHg9IjQ4IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSIzNiIvPgogICAgPHJlY3QgeD0iNTQiIHk9IjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjM2Ii8+CiAgPC9nPgogIDwhLS0gZ2xvYmUgYm90dG9tLXJpZ2h0IC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyMCwyMzIpIj4KICAgIDxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjI2Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMjgiIGN5PSIyOCIgcng9IjExIiByeT0iMjYiLz4KICAgIDxsaW5lIHgxPSIyIiB5MT0iMjgiIHgyPSI1NCIgeTI9IjI4Ii8+CiAgICA8bGluZSB4MT0iNSIgeTE9IjE0IiB4Mj0iNTEiIHkyPSIxNCIvPgogICAgPGxpbmUgeDE9IjUiIHkxPSI0MiIgeDI9IjUxIiB5Mj0iNDIiLz4KICA8L2c+CiAgPCEtLSBQT1MgdGVybWluYWwgY2VudGVyIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMiwxMjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI1NCIgaGVpZ2h0PSI0MiIgcng9IjQiLz4KICAgIDxsaW5lIHgxPSI4IiB5MT0iMTEiIHgyPSI0NiIgeTI9IjExIi8+CiAgICA8bGluZSB4MT0iOCIgeTE9IjIwIiB4Mj0iMzIiIHkyPSIyMCIvPgogICAgPHJlY3QgeD0iNCIgeT0iNDgiIHdpZHRoPSI0NiIgaGVpZ2h0PSIyOCIgcng9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjE2IiBjeT0iNjIiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iNjIiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjM4IiBjeT0iNjIiIHI9IjIiLz4KICA8L2c+Cjwvc3ZnPgo=");
+    background-size:48px 48px, 48px 48px, 300px 300px;
+    background-repeat:repeat, repeat, repeat;
+    background-color:var(--bg);
+  }
+  .blueprint::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% -10%, rgba(255,138,61,0.10), transparent 60%);
+    pointer-events:none;
+  }
+
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .tick{width:18px;height:1px;background:var(--accent-dim);display:inline-block;}
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; letter-spacing:-0.01em;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(11,18,32,0.82);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
+  .brand{font-family:var(--mono); font-size:14px; color:var(--text); letter-spacing:.05em;}
+  .brand b{color:var(--accent);}
+  .navlinks{display:flex; gap:26px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;}
+  .navlinks a{color:var(--text-dim);}
+  .navlinks a:hover{color:var(--accent); text-decoration:none;}
+  @media (max-width:720px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:160px 0 100px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;}
+  @media (max-width:880px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero h1{font-size:clamp(34px,5vw,58px); line-height:1.05; margin:18px 0 16px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lede{color:var(--text-dim); font-size:18px; max-width:520px; margin:0 0 28px;}
+
+  .stat-row{display:flex; gap:28px; flex-wrap:wrap; margin-top:8px;}
+  .stat{font-family:var(--mono);}
+  .stat .num{font-size:30px; color:var(--accent); font-weight:700; display:block;}
+  .stat .lbl{font-size:11px; color:var(--text-dim); letter-spacing:.08em; text-transform:uppercase;}
+
+  .cta-row{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:.05em;
+    padding:12px 20px; border:1px solid var(--line-bright); border-radius:2px;
+    color:var(--text); transition:all .2s ease; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent); text-decoration:none; background:rgba(255,138,61,0.06);}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#1A0E04; font-weight:600;}
+  .btn.primary:hover{background:#ffa05f; color:#1A0E04;}
+
+  /* schematic diagram (signature element) */
+  .schema{position:relative; aspect-ratio:1/1; max-width:420px; margin:0 auto;}
+  .schema svg{width:100%; height:100%;}
+  .node-label{font-family:var(--mono); font-size:9.5px; fill:var(--text-dim); letter-spacing:.04em;}
+  .node-label.hub{fill:var(--accent); font-size:11px;}
+  .node-circle{fill:var(--bg-alt); stroke:var(--line-bright); stroke-width:1.5;}
+  .node-circle.hub{fill:rgba(255,138,61,0.12); stroke:var(--accent);}
+  .schema-line{stroke:var(--line-bright); stroke-width:1; stroke-dasharray:3 3; opacity:.8;}
+  .pulse{
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:.4; }
+    50%{ opacity:1; }
+  }
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:88px 0; position:relative; border-top:1px solid var(--line);}
+  .section-head{margin-bottom:44px; max-width:640px;}
+  .section-head h2{font-size:clamp(24px,3.4vw,34px); margin-top:10px;}
+  .section-head p{color:var(--text-dim); margin-top:10px; font-size:15.5px;}
+
+  /* ---------- SKILLSET (paper / blueprint reversal) ---------- */
+  .skills-section{
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M5NkEyQyIgc3Ryb2tlLXdpZHRoPSIyLjIiIG9wYWNpdHk9IjAuMTgiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0LDE4KSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNzgiIGhlaWdodD0iNTAiIHJ4PSI2Ii8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjE3IiB4Mj0iNzgiIHkyPSIxNyIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iNiIgcng9IjEuNSIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTYsMTApIj4KICAgIDxwYXRoIGQ9Ik00IDhoOGw2IDM4YTQgNCAwIDAgMCA0IDMuMmgzNGE0IDQgMCAwIDAgNC0zLjJsNS0yNEgxNiIvPgogICAgPGNpcmNsZSBjeD0iMjgiIGN5PSI1OCIgcj0iNC4yIi8+CiAgICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjU4IiByPSI0LjIiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAsMTQwKSI+CiAgICA8ZWxsaXBzZSBjeD0iMzQiIGN5PSI0OCIgcng9IjMwIiByeT0iOCIvPgogICAgPGVsbGlwc2UgY3g9IjM0IiBjeT0iMzYiIHJ4PSIzMCIgcnk9IjgiLz4KICAgIDxlbGxpcHNlIGN4PSIzNCIgY3k9IjI0IiByeD0iMzAiIHJ5PSI4Ii8+CiAgICA8cGF0aCBkPSJNNCAyNHYyNE02NCAyNHYyNCIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTAsMTUwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiLz4KICAgIDxyZWN0IHg9IjQyIiB5PSIwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiLz4KICAgIDxyZWN0IHg9IjAiIHk9IjQyIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiLz4KICAgIDxyZWN0IHg9IjI2IiB5PSI2IiB3aWR0aD0iNyIgaGVpZ2h0PSI3Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iMjYiIHdpZHRoPSI3IiBoZWlnaHQ9IjciLz4KICAgIDxyZWN0IHg9IjI2IiB5PSI0MiIgd2lkdGg9IjciIGhlaWdodD0iNyIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMCwyMzUpIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjM2Ii8+CiAgICA8cmVjdCB4PSI4IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSIzNiIvPgogICAgPHJlY3QgeD0iMTQiIHk9IjAiIHdpZHRoPSI2IiBoZWlnaHQ9IjM2Ii8+CiAgICA8cmVjdCB4PSIyNCIgeT0iMCIgd2lkdGg9IjIiIGhlaWdodD0iMzYiLz4KICAgIDxyZWN0IHg9IjMwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSIzNiIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjAiIHdpZHRoPSI2IiBoZWlnaHQ9IjM2Ii8+CiAgICA8cmVjdCB4PSI0OCIgeT0iMCIgd2lkdGg9IjIiIGhlaWdodD0iMzYiLz4KICAgIDxyZWN0IHg9IjU0IiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSIzNiIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjAsMjMyKSI+CiAgICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjI4IiByPSIyNiIvPgogICAgPGVsbGlwc2UgY3g9IjI4IiBjeT0iMjgiIHJ4PSIxMSIgcnk9IjI2Ii8+CiAgICA8bGluZSB4MT0iMiIgeTE9IjI4IiB4Mj0iNTQiIHkyPSIyOCIvPgogICAgPGxpbmUgeDE9IjUiIHkxPSIxNCIgeDI9IjUxIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSI1IiB5MT0iNDIiIHgyPSI1MSIgeTI9IjQyIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMiwxMjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI1NCIgaGVpZ2h0PSI0MiIgcng9IjQiLz4KICAgIDxsaW5lIHgxPSI4IiB5MT0iMTEiIHgyPSI0NiIgeTI9IjExIi8+CiAgICA8bGluZSB4MT0iOCIgeTE9IjIwIiB4Mj0iMzIiIHkyPSIyMCIvPgogICAgPHJlY3QgeD0iNCIgeT0iNDgiIHdpZHRoPSI0NiIgaGVpZ2h0PSIyOCIgcng9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjE2IiBjeT0iNjIiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iNjIiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjM4IiBjeT0iNjIiIHI9IjIiLz4KICA8L2c+Cjwvc3ZnPgo=");
+    background-size:300px 300px;
+    background-repeat:repeat;
+    color:#1C2330; border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);
+  }
+  .skills-section .eyebrow{color:var(--accent-dim);}
+  .skills-section .section-head p{color:#5A6275;}
+  .skill-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  @media (max-width:820px){ .skill-cols{grid-template-columns:1fr;} }
+  .skill-block{border-left:2px solid var(--accent-dim); padding-left:18px;}
+  .skill-block h3{font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-dim); margin-bottom:14px;}
+  .chip-cloud{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:12px; padding:5px 10px;
+    background:#fff; border:1px solid var(--paper-line); border-radius:3px; color:#2A3242;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative; margin-top:20px;}
+  .timeline::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(to bottom, var(--accent), var(--line) 90%);
+  }
+  .t-item{position:relative; padding-left:40px; padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{
+    position:absolute; left:0px; top:4px; width:20px; height:20px; border-radius:50%;
+    background:var(--bg-alt); border:1.5px solid var(--accent); display:flex; align-items:center; justify-content:center;
+  }
+  .t-dot::after{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent);}
+  .t-role{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.06em; text-transform:uppercase;}
+  .t-title{font-family:var(--display); font-size:20px; margin:6px 0 4px;}
+  .t-meta{color:var(--text-dim); font-size:13.5px;}
+  .t-meta b{color:var(--text); font-weight:600;}
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  @media (max-width:820px){ .project-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:4px; padding:26px;
+    position:relative; transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--line-bright); transform:translateY(-2px);}
+  .card .tag{font-family:var(--mono); font-size:10.5px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  .card h3{font-size:18px; margin:10px 0 10px; line-height:1.3;}
+  .card p{color:var(--text-dim); font-size:14px; margin:0 0 14px;}
+  .stackline{display:flex; flex-wrap:wrap; gap:6px;}
+  .stackline span{font-family:var(--mono); font-size:10.5px; color:var(--text-dim); border:1px solid var(--line); padding:3px 7px; border-radius:2px;}
+
+  /* ---------- AI PIPELINE (signature 2) ---------- */
+  .pipeline-section{background:linear-gradient(180deg, var(--bg-alt), var(--bg));}
+  .pipeline{display:flex; align-items:center; gap:0; margin-top:50px; overflow-x:auto; padding-bottom:10px;}
+  .pnode{
+    flex:0 0 auto; min-width:148px; text-align:center; padding:18px 14px;
+    border:1px solid var(--line-bright); border-radius:4px; background:var(--bg-alt);
+    font-family:var(--mono); font-size:12px; color:var(--text);
+  }
+  .pnode .pn-i{font-size:22px; display:block; margin-bottom:8px;}
+  .parrow{flex:0 0 auto; width:38px; height:1px; background:var(--accent-dim); position:relative;}
+  .parrow::after{content:"";position:absolute; right:0; top:-3px; border:4px solid transparent; border-left-color:var(--accent-dim);}
+
+  /* ---------- HONORS / EDUCATION ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr;} }
+  .info-block h3{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px;}
+  .info-block p{color:var(--text-dim); font-size:14.5px;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:80px 0 50px; text-align:center; border-top:1px solid var(--line);}
+  footer h2{font-size:clamp(26px,4vw,40px); margin-bottom:18px;}
+  footer p{color:var(--text-dim); margin-bottom:30px;}
+  .contact-row{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+  .foot-note{margin-top:60px; font-family:var(--mono); font-size:11px; color:var(--text-dim); opacity:.6;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+</style>
+</head>
+<body class="blueprint">
+
+<nav>
+  <div class="wrap">
+    <div class="brand">BSS<b>K</b> / Architect Console</div>
+    <div class="navlinks">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skillset</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#ai">AI Lab</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="tick"></span>SOLUTION ARCHITECT — SAP COMMERCE &amp; PAYMENTS</div>
+        <h1>Bhimeshwara<br>Karri<span>.</span></h1>
+        <p class="lede">I design and ship enterprise commerce platforms — from checkout and payments to catalog and order orchestration — for retailers across B2C, B2B, marketplace, and travel. Fourteen years in, still happiest in the architecture diagram.</p>
+
+        <div class="stat-row">
+          <div class="stat"><span class="num">14</span><span class="lbl">Years in software</span></div>
+          <div class="stat"><span class="num">12</span><span class="lbl">Years SAP Commerce</span></div>
+          <div class="stat"><span class="num">50+</span><span class="lbl">Payment integrations</span></div>
+          <div class="stat"><span class="num">4</span><span class="lbl">Continents delivered on</span></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:bhimeshwar.k@gmail.com">Email me →</a>
+          <a class="btn" href="https://www.linkedin.com/in/bhimeshwara-karri/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="tel:+6581089088">+65 8108 9088</a>
+        </div>
+      </div>
+
+      <div class="schema reveal" id="schemaWrap">
+        <svg viewBox="0 0 400 400" aria-label="Diagram showing the architect as the central hub connecting SAP Commerce, Payments, Solutioning, and Generative AI">
+          <line class="schema-line" x1="200" y1="200" x2="200" y2="70"/>
+          <line class="schema-line" x1="200" y1="200" x2="330" y2="150"/>
+          <line class="schema-line" x1="200" y1="200" x2="330" y2="260"/>
+          <line class="schema-line" x1="200" y1="200" x2="200" y2="335"/>
+          <line class="schema-line" x1="200" y1="200" x2="70" y2="260"/>
+          <line class="schema-line" x1="200" y1="200" x2="70" y2="150"/>
+
+          <circle class="node-circle hub" cx="200" cy="200" r="42"/>
+          <text class="node-label hub" x="200" y="197" text-anchor="middle">BSS</text>
+          <text class="node-label hub" x="200" y="211" text-anchor="middle">KARRI</text>
+
+          <g class="pulse">
+            <circle class="node-circle" cx="200" cy="55" r="30"/>
+            <text class="node-label" x="200" y="50" text-anchor="middle">SAP</text>
+            <text class="node-label" x="200" y="62" text-anchor="middle">COMMERCE</text>
+          </g>
+
+          <g class="pulse" style="animation-delay:.4s">
+            <circle class="node-circle" cx="350" cy="150" r="30"/>
+            <text class="node-label" x="350" y="146" text-anchor="middle">PAYMENT</text>
+            <text class="node-label" x="350" y="158" text-anchor="middle">RAILS</text>
+          </g>
+
+          <g class="pulse" style="animation-delay:.8s">
+            <circle class="node-circle" cx="350" cy="265" r="30"/>
+            <text class="node-label" x="350" y="261" text-anchor="middle">ORDER &amp;</text>
+            <text class="node-label" x="350" y="273" text-anchor="middle">CHECKOUT</text>
+          </g>
+
+          <g class="pulse" style="animation-delay:1.2s">
+            <circle class="node-circle" cx="200" cy="360" r="30"/>
+            <text class="node-label" x="200" y="356" text-anchor="middle">TEAM &amp;</text>
+            <text class="node-label" x="200" y="368" text-anchor="middle">RELEASE</text>
+          </g>
+
+          <g class="pulse" style="animation-delay:1.6s">
+            <circle class="node-circle" cx="50" cy="265" r="30"/>
+            <text class="node-label" x="50" y="261" text-anchor="middle">CATALOG &amp;</text>
+            <text class="node-label" x="50" y="273" text-anchor="middle">PIM</text>
+          </g>
+
+          <g class="pulse" style="animation-delay:2s">
+            <circle class="node-circle" cx="50" cy="150" r="30" stroke="var(--accent)"/>
+            <text class="node-label" x="50" y="146" text-anchor="middle" fill="var(--accent)">GEN AI</text>
+            <text class="node-label" x="50" y="158" text-anchor="middle" fill="var(--accent)">PIPELINE</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="tick"></span>CAREER LOG</div>
+      <h2>Eleven cities, one specialty.</h2>
+      <p>From systems engineering at Infosys to architecting Samsung's global commerce stack at Accenture — a steady climb through the SAP Commerce ecosystem, with stints solving payments, catalog, and checkout for clients on four continents.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-role">Solution Architect · Nov 2020 — Present</div>
+        <div class="t-title">Accenture India → Samsung (Australia)</div>
+        <div class="t-meta">Multi-country, multi-lingual SAP Hybris storefront for <b>Samsung</b>. Owns requirements-to-design, payment integration strategy, PR review, and release coordination across global teams.</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-role">Associate Solution Architect → Technical Lead · Sep 2018 — Nov 2020</div>
+        <div class="t-title">Nagarro Enterprise Services → Greenlit Brands / Metcash (Australia)</div>
+        <div class="t-meta">Led the Spartacus storefront build for a multi-brand furniture retailer, then the B2B/B2C wholesale platform for a major Australian convenience-goods seller. Jenkins automation, three-party issue resolution, deployment ownership.</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-role">Developer Programmer · Oct 2017 — Jul 2018</div>
+        <div class="t-title">Entity Solutions / Accenture Australia — on-site, Sydney</div>
+        <div class="t-meta">Hands-on delivery for <b>Samsung</b>'s commerce platform, working directly out of Sydney with the client team.</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-role">Technical Lead · Jun 2015 — Sep 2017</div>
+        <div class="t-title">Nendrasys Technologies — Samsung / Bangkok Bank / UTC Aerospace / Music Group</div>
+        <div class="t-meta">Ran parallel technical-lead engagements spanning electronics retail, banking, aerospace, and travel/airline ticketing — the start of the cross-domain breadth that defines the later architecture roles.</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-role">Application Developer · Apr 2014 — Jun 2015</div>
+        <div class="t-title">Oracle India</div>
+        <div class="t-meta">Built on Oracle's own product line — the enterprise-software foundation underneath everything that followed.</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-role">Systems Engineer · Feb 2012 — Apr 2014</div>
+        <div class="t-title">Infosys</div>
+        <div class="t-meta">First rung: systems engineering on Infosys' own product, straight out of a Computer Science &amp; Engineering degree (B.Tech, 2011).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="tick"></span>SYSTEM SPECIFICATIONS</div>
+      <h2>What's under the hood.</h2>
+      <p>Deep SAP Hybris backend expertise, broad enterprise tooling, and — more recently — a fully self-built generative AI production pipeline.</p>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-block reveal">
+        <h3>SAP Commerce Core</h3>
+        <div class="chip-cloud">
+          <span class="chip">Payment Integrations</span>
+          <span class="chip">Subscriptions &amp; Tokens</span>
+          <span class="chip">Clawbacks / Chargebacks</span>
+          <span class="chip">Order Management</span>
+          <span class="chip">Checkout Customization</span>
+          <span class="chip">WCMS</span>
+          <span class="chip">PIM &amp; Catalog Design</span>
+          <span class="chip">Promotions &amp; Vouchers</span>
+          <span class="chip">Cockpit / HMC</span>
+          <span class="chip">Hot Folders &amp; Impex</span>
+          <span class="chip">Listeners &amp; Interceptors</span>
+          <span class="chip">REST Services</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Languages &amp; Tooling</h3>
+        <div class="chip-cloud">
+          <span class="chip">Java</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Groovy</span>
+          <span class="chip">PL/SQL</span>
+          <span class="chip">Spring MVC</span>
+          <span class="chip">Spartacus</span>
+          <span class="chip">Git / Jenkins</span>
+          <span class="chip">Jira / Confluence</span>
+          <span class="chip">Hibernate / JPA</span>
+          <span class="chip">Splunk / New Relic</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Generative AI Stack</h3>
+        <div class="chip-cloud">
+          <span class="chip">Claude (Prompt Engineering)</span>
+          <span class="chip">Stable Diffusion</span>
+          <span class="chip">ElevenLabs Voice Synthesis</span>
+          <span class="chip">AI Video Generation</span>
+          <span class="chip">n8n Automation</span>
+          <span class="chip">Instagram Graph API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="tick"></span>SHIPPED SYSTEMS</div>
+      <h2>Recent architecture work.</h2>
+      <p>A sample of platforms designed and delivered across retail, wholesale, and travel.</p>
+    </div>
+
+    <div class="project-grid">
+      <div class="card reveal">
+        <div class="tag">Solution Architect</div>
+        <h3>Global electronics storefront — Samsung</h3>
+        <p>Multi-country, multi-linguistic commerce site with deep personalization, promotions, and marketing tooling, plus 50+ payment-rail integrations.</p>
+        <div class="stackline"><span>SAP Hybris 2211</span><span>Java</span><span>Spring MVC</span><span>SAP ERP</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Associate Solution Architect</div>
+        <h3>Spartacus storefront — Furniture retail (AU)</h3>
+        <p>Built a fresh Spartacus storefront on 1905 SAP Commerce, coordinating closely with the Angular team on customizations and owning deployment end to end.</p>
+        <div class="stackline"><span>Spartacus v2.0</span><span>CCV2</span><span>Java</span><span>Kibana</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Technical Lead</div>
+        <h3>B2B/B2C wholesale platform — Convenience goods (AU)</h3>
+        <p>Delivered two parallel sub-projects for a national wholesale seller, set up Jenkins pipelines from scratch, and coordinated across three external parties on live issues.</p>
+        <div class="stackline"><span>SAP Hybris</span><span>MySQL</span><span>Jenkins</span><span>GitHub</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Technical Lead</div>
+        <h3>Airline ticketing POC — Air travel</h3>
+        <p>Integrated Adobe AEM, SAP Hybris, and a Passenger Service System into a working proof of concept for ticket sales.</p>
+        <div class="stackline"><span>Adobe AEM</span><span>SAP Hybris</span><span>PSS</span><span>Azure</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="pipeline-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="tick"></span>SIDE BUILD</div>
+      <h2>An automated content pipeline, architected solo.</h2>
+      <p>Outside of client work, I designed and shipped an end-to-end generative AI pipeline that runs an Instagram content channel with no manual intervention — same systems-thinking, different domain.</p>
+    </div>
+    <div class="pipeline reveal">
+      <div class="pnode"><span class="pn-i">✦</span>Prompt design<br><span style="color:var(--text-dim)">Claude (LLM)</span></div>
+      <div class="parrow"></div>
+      <div class="pnode"><span class="pn-i">▣</span>Image gen<br><span style="color:var(--text-dim)">Stable Diffusion</span></div>
+      <div class="parrow"></div>
+      <div class="pnode"><span class="pn-i">◍</span>Voice synth<br><span style="color:var(--text-dim)">ElevenLabs</span></div>
+      <div class="parrow"></div>
+      <div class="pnode"><span class="pn-i">▶</span>Video assembly<br><span style="color:var(--text-dim)">RunwayML</span></div>
+      <div class="parrow"></div>
+      <div class="pnode"><span class="pn-i">⇄</span>Orchestration<br><span style="color:var(--text-dim)">n8n</span></div>
+      <div class="parrow"></div>
+      <div class="pnode"><span class="pn-i">⤴</span>Publish<br><span style="color:var(--text-dim)">Instagram API</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="tick"></span>VERIFIED CREDENTIALS</div>
+      <h2>Certifications.</h2>
+      <p>Formal certifications spanning SAP Commerce architecture and applied generative AI.</p>
+    </div>
+    <div class="project-grid">
+      <div class="card reveal">
+        <div class="tag">SAP · Credly</div>
+        <h3>SAP Certified Development Professional — SAP Commerce Cloud 1905 Developer</h3>
+        <p>Issued by SAP · Status: Expired</p>
+        <div class="stackline"><span>SAP Commerce Cloud 1905</span><span>Development Professional</span></div>
+        <p style="margin-top:10px;"><a href="https://www.credly.com/badges/0031797e-37fc-482d-ae88-417abc7f2a82/linked_in_profile" target="_blank" rel="noopener" style="font-size:12px;">Verify badge ↗</a></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Anthropic Education</div>
+        <h3>Claude 101</h3>
+        <p>Completed March 14, 2026 · Anthropic Academy</p>
+        <div class="stackline"><span>LLM Fundamentals</span><span>Claude</span></div>
+        <p style="margin-top:10px;"><a href="https://verify.skilljar.com/c/gpooxqqp6pat" target="_blank" rel="noopener" style="font-size:12px;">Verify certificate ↗</a></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Anthropic Education</div>
+        <h3>Claude Code in Action</h3>
+        <p>Completed March 14, 2026 · Anthropic Academy</p>
+        <div class="stackline"><span>Claude Code</span><span>Applied AI</span></div>
+        <p style="margin-top:10px;"><a href="https://verify.skilljar.com/c/uvw33o7i2k7u" target="_blank" rel="noopener" style="font-size:12px;">Verify certificate ↗</a></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Accenture</div>
+        <h3>Technology Architect Associate Certificate</h3>
+        <p>Issued by Accenture · Global · Oct 26, 2023 · Expiration: Ongoing</p>
+        <div class="stackline"><span>Master Technology Architect Program</span><span>Entry Tier</span></div>
+        <p style="margin-top:10px;"><a href="https://bcert.me/bc/html/show-badge.html?b=fhsvscpl" target="_blank" rel="noopener" style="font-size:12px;">Verify badge ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div class="info-block reveal">
+      <h3>Education</h3>
+      <p><b style="color:var(--text)">B.Tech, Computer Science &amp; Engineering</b><br>
+      Sasi Institute of Technology and Engineering<br>
+      Affiliated to JNTU Kakinada, Andhra Pradesh, India — April 2011</p>
+    </div>
+    <div class="info-block reveal">
+      <h3>Honors &amp; Awards</h3>
+      <p>"Star Performer" award<br>"Best Individual Contributor of the Year"<br>ACE Award — recognition for skills and contribution</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;"><span class="tick"></span>OPEN TO NEW BUILDS</div>
+    <h2>Let's architect something.</h2>
+    <p>Available for solution architecture, SAP Commerce delivery, and payments-platform consulting.</p>
+    <div class="contact-row">
+      <a class="btn primary" href="mailto:bhimeshwar.k@gmail.com">bhimeshwar.k@gmail.com</a>
+      <a class="btn" href="tel:+6581089088">+65 8108 9088</a>
+      <a class="btn" href="https://www.linkedin.com/in/bhimeshwara-karri/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-note">SYSTEM STATUS: ACTIVE — 14 YRS UPTIME — BUILT WITH ❤ AND SAP IMPEX SCRIPTS</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
